@@ -1,0 +1,175 @@
+/* General app styles */
+.App {
+  text-align: center;
+  padding: 20px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #2a623d;
+  min-height: 100vh;
+}
+
+/* Title */
+h1 {
+  color: #FAEBD7;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: #e2e3e5;
+  margin-bottom: 20px;
+}
+
+/* Expense form */
+.expense-form {
+  margin-bottom: 20px;
+}
+
+.expense-form input {
+  margin: 5px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.expense-form button {
+  padding: 8px 14px;
+  margin-left: 5px;
+  border: none;
+  border-radius: 6px;
+  background-color: #28a745;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.expense-form button:hover {
+  background-color: #218838;
+}
+
+/* Expense table */
+.expense-table {
+  margin: 20px auto;
+  border-collapse: collapse;
+  width: 85%;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.expense-table th,
+.expense-table td {
+  border: 1px solid #ddd;
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.expense-table th {
+  background-color: #007bff;
+  color: white;
+}
+
+.expense-table tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+.expense-table tr:hover {
+  background-color: #f1f9ff;
+}
+
+/* Action buttons */
+.edit-btn,
+.delete-btn, .yes-btn, .no-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  margin: 2px;
+  transition: 0.3s;
+}
+
+.edit-btn {
+  background-color: #ffc107;
+  color: #333;
+}
+
+.edit-btn:hover {
+  background-color: #e0a800;
+}
+
+.delete-btn {
+  background-color: #dc3545;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #c82333;
+}
+
+.yes-btn {
+  background-color: #dc3545;
+  color: white;
+}
+
+.yes-btn:hover {
+  background-color: #c82333;
+}
+
+.no-btn {
+  background-color: #218838;
+  color: white;
+}
+
+.no-btn:hover {
+  background-color: #28a745;
+}
+
+/* No expenses */
+.no-expenses {
+  color: #777;
+  margin-top: 20px;
+  font-style: italic;
+}
+
+/* Confirmation popup overlay */
+.confirm-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Rectangle box for popup */
+.are-you-sure {
+  background: #ffffff;
+  padding: 25px 30px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  min-width: 280px;
+}
+
+.are-you-sure p {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.are-you-sure button {
+  padding: 8px 14px;
+  margin: 0 8px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}

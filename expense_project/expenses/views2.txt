@@ -1,0 +1,83 @@
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from django.shortcuts import get_object_or_404
+from .models import Expense
+import json
+
+# List all expenses OR create a new expense
+@csrf_exempt
+def expense_list(request):
+    if request.method == "GET":
+        expenses = Expense.objects.all().order_by("-date", "-time")
+        data = [
+            {
+                "id": exp.id,
+                "date": str(exp.date),
+                "time": str(exp.time),
+                "cost": str(exp.cost),
+                "item_description": exp.item_description,
+                "created_at": exp.created_at.isoformat(),
+                "updated_at": exp.updated_at.isoformat(),
+            }
+            for exp in expenses
+        ]
+        return JsonResponse(data, safe=False)
+
+    elif request.method == "POST":
+        try:
+            body = json.loads(request.body.decode("utf-8"))
+        except json.JSONDecodeError:
+            return JsonResponse({"error": "Invalid JSON body"}, status=400)
+
+        try:
+            expense = Expense.objects.create(
+                date=body["date"],
+                time=body["time"],
+                cost=body["cost"],
+                item_description=body["item_description"],
+            )
+        except KeyError as e:
+            return JsonResponse({"error": f"Missing field: {e.args[0]}"}, status=400)
+
+        return JsonResponse(
+            {
+                "message": "Expense created successfully!",
+                "id": expense.id,
+            },
+            status=201,
+        )
+
+
+# Retrieve, update, or delete a specific expense
+@csrf_exempt
+def expense_detail(request, pk):
+    expense = get_object_or_404(Expense, pk=pk)
+
+    if request.method == "GET":
+        return JsonResponse({
+            "id": expense.id,
+            "date": str(expense.date),
+            "time": str(expense.time),
+            "cost": str(expense.cost),
+            "item_description": expense.item_description,
+            "created_at": expense.created_at.isoformat(),
+            "updated_at": expense.updated_at.isoformat(),
+        })
+
+    elif request.method == "PUT":
+        try:
+            body = json.loads(request.body.decode("utf-8"))
+        except json.JSONDecodeError:
+            return JsonResponse({"error": "Invalid JSON body"}, status=400)
+
+        expense.date = body.get("date", expense.date)
+        expense.time = body.get("time", expense.time)
+        expense.cost = body.get("cost", expense.cost)
+        expense.item_description = body.get("item_description", expense.item_description)
+        expense.save()
+
+        return JsonResponse({"message": "Expense updated successfully!"})
+
+    elif request.method == "DELETE":
+        expense.delete()
+        return JsonResponse({"message": "Expense deleted successfully!"})
